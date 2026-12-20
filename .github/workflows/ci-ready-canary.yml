@@ -1,0 +1,15 @@
+name: CI readiness canary
+on:
+  pull_request:
+    branches: [dot/3332-ci-ready-base]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  ci-ready-canary:
+    name: ci-ready-canary
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm GitHub hosted completion
+        run: printf 'Auto-Coder CI readiness canary\n'
